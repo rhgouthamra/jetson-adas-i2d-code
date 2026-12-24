@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article."
+type: software
+title: "Code of the two-network driver-assistance pipeline on the Jetson Orin Nano"
+version: "1.0.0"
+date-released: "2026-12-24"
+license: MIT
+repository-code: "https://github.com/rhgouthamra/jetson-adas-i2d-code"
+authors:
+  - {family-names: "P", given-names: "Rohith Pranay"}
+  - {family-names: "R", given-names: "Hemathri Goutham Raj"}
+  - {family-names: "C", given-names: "Ravi Sankar"}
+  - {family-names: "R", given-names: "Ramanathan"}

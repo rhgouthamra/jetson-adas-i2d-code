@@ -1,0 +1,55 @@
+{
+ "common_arguments": "--path-layer obstacle --traffic-side right --centerline-geometry 0.31,0.512 --port none --camera-profile road_mp4 --pitch -9.11 --mount-height 0.291 --lane-width 0.46 --v-max 0.30 --decision-process --decision-thread --camera-fps 30 --max-frames 12396",
+ "note": "The full command line of every run is in cmd.txt of the run in the data repository.",
+ "designs": {
+  "S": {
+   "cpu": "serial",
+   "gpu": "serial",
+   "folder": "cpu_lanes_dec",
+   "arguments": "--arch serial --serial-noroi"
+  },
+  "W1": {
+   "cpu": "serial",
+   "gpu": "overlap",
+   "folder": "cpu_lanes_dec",
+   "arguments": "--arch archc --archc-workers 1"
+  },
+  "W2-GS": {
+   "cpu": "parallel",
+   "gpu": "serial",
+   "folder": "cpu_lanes_gs",
+   "arguments": "--arch archc --archc-workers 2 --gpu-serial"
+  },
+  "W2": {
+   "cpu": "parallel",
+   "gpu": "overlap",
+   "folder": "cpu_lanes_dec",
+   "arguments": "--arch archc --archc-workers 2"
+  },
+  "S-GPU": {
+   "cpu": "serial",
+   "gpu": "serial",
+   "folder": "cpu_lanes_gpu",
+   "arguments": "--arch serial --serial-noroi --gpu-prepost"
+  },
+  "W2-GS-GPU": {
+   "cpu": "parallel",
+   "gpu": "serial",
+   "folder": "cpu_lanes_gpu2",
+   "arguments": "--arch archc --archc-workers 2 --gpu-prepost --gpu-serial"
+  },
+  "W2-GPU": {
+   "cpu": "parallel",
+   "gpu": "overlap",
+   "folder": "cpu_lanes_gpu",
+   "arguments": "--arch archc --archc-workers 2 --gpu-prepost"
+  }
+ },
+ "variants": {
+  "decision layer as a thread": "W2 without --decision-process",
+  "garbage collector logged": "cpu_lanes_gc, --gc-log",
+  "garbage collector off": "cpu_lanes_gc, --gc-off --gc-log",
+  "garbage collector frozen": "cpu_lanes_gpu2, W2-GPU with --gc-freeze",
+  "kernel verification": "S-GPU with --gpu-verify 600"
+ }
+}

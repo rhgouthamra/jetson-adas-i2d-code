@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.engine
+*.onnx
+*.pt
+*.pth
+*.mp4

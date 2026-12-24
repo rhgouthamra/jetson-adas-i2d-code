@@ -1,0 +1,56 @@
+{
+ "board": "NVIDIA Jetson Orin Nano developer kit, 8 GB",
+ "jetpack": "6 (L4T R36)",
+ "cuda": "12.6.68",
+ "tensorrt": "10.3.0",
+ "python": "3.10.12",
+ "pycuda": "2026.1",
+ "opencv": "4.8.0, built without CUDA, one thread per call",
+ "power_modes": {
+  "MAXN SUPER": {
+   "cpu_ghz": 1.728,
+   "gpu_mhz": 1020
+  },
+  "15 W": {
+   "cpu_ghz": 1.498,
+   "gpu_mhz": 612
+  }
+ },
+ "clocks": "fixed with jetson_clocks",
+ "cpu_affinity": {
+  "two threads": {
+   "main thread": [
+    0
+   ],
+   "YOLOv8n worker": [
+    1,
+    2
+   ],
+   "TwinLiteNet+ worker": [
+    3,
+    4
+   ],
+   "decision process": [
+    5
+   ]
+  },
+  "one thread": {
+   "worker": [
+    1,
+    2
+   ],
+   "decision process": [
+    5
+   ]
+  }
+ },
+ "cuda_streams": "one per network, default priority",
+ "detector": {
+  "confidence": 0.25,
+  "nms_iou": 0.45,
+  "nms": "per class",
+  "letterbox_grey": 114
+ },
+ "input_scaling": "RGB, 0 to 1, no mean or variance normalisation",
+ "controller": "NUCLEO-F446RE (STM32F446), 115200 baud, 8N1"
+}

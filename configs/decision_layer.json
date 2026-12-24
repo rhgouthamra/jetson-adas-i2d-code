@@ -1,0 +1,27 @@
+{
+ "minimum_box_confidence": 0.35,
+ "vehicle_corridor_half_width_m": 0.15,
+ "pedestrian_corridor": "lane plus 0.35 lane widths on each side",
+ "vehicle_brake_distance_m": 0.45,
+ "vehicle_slow_distance_m": 1.5,
+ "pedestrian_brake_distance_m": 1.0,
+ "minimum_free_rows": 3,
+ "ttc_brake_s": 1.2,
+ "ttc_confirmation": "3 of the last 4 frames",
+ "slow_speed_factor": 0.4,
+ "ttc_brake_released_if": "at least 5 free rows and no braking object within 1.5 m on the path",
+ "pure_pursuit": {
+  "wheelbase_m": 0.26,
+  "look_ahead_gain_s": 0.8,
+  "look_ahead_min_m": 0.35,
+  "look_ahead_max_m": 2.0,
+  "steering_limit_deg": 30
+ },
+ "speed_limit_mps": 0.3,
+ "lane_width_m": 0.46,
+ "camera_height_m": 0.291,
+ "camera_pitch_deg": -9.11,
+ "command_rate_hz": 50,
+ "oldest_input_frame_s": 0.25,
+ "note": "Distances are in the scale of the 1:10 car; on the test video the decisions only serve to time the designs."
+}

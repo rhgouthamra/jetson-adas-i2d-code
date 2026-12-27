@@ -12,6 +12,6 @@
 
 * The MD5 of both engines was logged on the board during the runs (11 December 2026) and equals the values above. All designs use the same two files.
 * The weights and engines are not redistributed. TwinLiteNet+ comes from its authors; YOLOv8n comes from Ultralytics (AGPL-3.0).
-* **Origin of the engines.** The files are from 4 and 5 August 2026. TensorRT warns once per INT8 engine that the plan file comes from a different device model. An engine built on this board on 10 December does not cause the warning. The two INT8 engines were therefore built on another device model. Engines rebuilt on the board can have slightly different inference times.
-* **Build logs and calibration.** The build logs of the two INT8 engines were not kept, and the list of the calibration images is not available.
+* **Origin of the engines.** Both INT8 engines were built natively on the Jetson Orin Nano 8 GB with TensorRT 10.3.0 before the benchmarks (files from 4 and 5 August 2026). The device data stored in the two files (8 SMs, 164 KiB shared memory per SM, 128-bit memory bus, 1,020 MHz) are those of the board (`raw/trtexec` in the data repository). TensorRT nevertheless prints its warning about plan files "across different models of devices" once per INT8 engine; an engine built on the board on 10 December does not cause it. The reason was not identified. Rebuilt engines can have slightly different inference times.
+* **Build logs and calibration.** TwinLiteNet+ was calibrated on BDD100K training images and YOLOv8n on COCO validation images. The build logs of the two INT8 engines were not kept, and lists of the calibration images are not included.
 * The accuracy of the INT8 engines was not measured against ground truth.

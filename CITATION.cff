@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the article."
 type: software
 title: "Code of the two-network driver-assistance pipeline on the Jetson Orin Nano"
-version: "1.0.0"
-date-released: "2026-12-24"
+version: "1.0.1"
+date-released: "2026-12-27"
 license: MIT
 repository-code: "https://github.com/rhgouthamra/jetson-adas-i2d-code"
 authors:

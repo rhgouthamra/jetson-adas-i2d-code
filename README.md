@@ -1,6 +1,6 @@
 # Two-network driver-assistance pipeline on the Jetson Orin Nano: code
 
-Code of the article *Moving pre- and post-processing to the GPU more than halves the decision latency of a Jetson driver-assistance pipeline* (Rohith Pranay P, Hemathri Goutham Raj R, Ravi Sankar C and Ramanathan R). The logs and the analysis are in [jetson-adas-i2d-data](https://github.com/rhgouthamra/jetson-adas-i2d-data).
+Code of the article *An Empirical Study of CPU–GPU Work Partitioning for Low-Latency Dual-Network ADAS on the Jetson Orin Nano* (Rohith Pranay P, Hemathri Goutham Raj R, Ravi Sankar C and Ramanathan R). The logs and the analysis are in [jetson-adas-i2d-data](https://github.com/rhgouthamra/jetson-adas-i2d-data).
 
 TwinLiteNet+ (drivable area, lane lines) and YOLOv8n (objects) run as INT8 TensorRT engines and feed one rule-based decision layer, whose commands go to an STM32F446 over a serial link. Seven designs differ only in CPU threads, GPU overlap and the place of pre- and post-processing.
 
@@ -19,4 +19,4 @@ Start with `docs/REPRODUCE.md`. The code files are unchanged copies of the files
 
 **Not included:** network weights and engines (`docs/MODELS.md`), the test video (third-party material, see the data repository), and the ST and Arm libraries of the firmware project, which STM32CubeMX generates under their own licences.
 
-Licence: MIT (`LICENSE`). Release 1.0.0 belongs to the first submission of the article.
+Licence: MIT (`LICENSE`). Release 1.0.1 is the version that the article cites; the changes since 1.0.0 are in `CHANGELOG.md`.
